@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10070d">
+<title>To My Rawan ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Cairo',sans-serif;
+background:#10070d;
+color:#fff;
+text-align:center;
+overflow-x:hidden
+}
+
+button,input{font:inherit}
+
+button{
+border:0;
+cursor:pointer;
+color:#fff;
+background:linear-gradient(45deg,#8b163b,#e94c78);
+border-radius:30px;
+padding:12px 25px;
+transition:.25s
+}
+
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+#lock{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+padding:22px;
+background:radial-gradient(circle at center,#65172e,#210b17 55%,#10070d)
+}
+
+.intro{
+width:min(92vw,430px);
+display:flex;
+align-items:center;
+flex-direction:column;
+gap:14px
+}
+
+h1{
+font-size:clamp(26px,6vw,36px);
+color:#ffb7c9;
+margin-bottom:8px
+}
+
+p{line-height:2}
+
+.envelope-wrap{
+height:205px;
+width:min(310px,85vw);
+position:relative;
+margin:8px auto 4px;
+perspective:900px
+}
+
+.envelope{
+position:absolute;
+bottom:10px;
+left:0;
+width:100%;
+height:145px;
+background:#a83255;
+border-radius:8px;
+box-shadow:0 14px 45px #0008;
+overflow:visible
+}
+
+.envelope:before,.envelope:after{
+content:"";
+position:absolute;
+inset:0;
+border-radius:8px
+}
+
+.envelope:before{
+background:linear-gradient(145deg,#c54b6d,#7d1939);
+clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);
+z-index:3
+}
+
+.envelope:after{
+background:#e47b98;
+clip-path:polygon(0 0,50% 55%,100% 0);
+z-index:4
+}
+
+.flap{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:#f08aa5;
+clip-path:polygon(0 0,100% 0,50% 65%);
+transform-origin:top;
+z-index:5;
+transition:transform 1s ease;
+filter:drop-shadow(0 4px 3px #4b0c20)
+}
+
+.letter{
+position:absolute;
+z-index:2;
+left:7%;
+width:86%;
+height:120px;
+bottom:18px;
+background:#fff0f3;
+color:#7b1837;
+border-radius:7px;
+padding:13px 10px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+transition:transform 1.15s .35s ease;
+box-shadow:0 2px 12px #4c1026
+}
+
+.letter strong{font-size:19px}
+.letter small{font-size:12px}
+
+.envelope-wrap.open .flap{
+transform:rotateX(180deg);
+z-index:1
+}
+
+.envelope-wrap.open .letter{
+transform:translateY(-100px);
+z-index:6
+}
+
+.lock-form{
+opacity:0;
+transform:translateY(12px);
+transition:opacity .8s 1.15s,transform .8s 1.15s;
+pointer-events:none
+}
+
+.envelope-wrap.open + .lock-form{
+opacity:1;
+transform:none;
+pointer-events:auto
+}
+
+input{
+margin:14px 0;
+padding:13px 18px;
+width:240px;
+max-width:85vw;
+border-radius:30px;
+border:1px solid #e66a8b;
+background:#21121a;
+color:#fff;
+text-align:center;
+outline:none
+}
+
+#error{color:#ff9db5;min-height:28px}
+
+#main{
+display:none;
+min-height:100vh;
+background:radial-gradient(ellipse at top,#481225,#10070d 70%);
+padding-bottom:95px
+}
+
+.section{
+padding:65px 18px;
+width:100%;
+position:relative;
+z-index:1
+}
+
+.heart{
+font-size:60px;
+animation:beat 1.2s infinite
+}
+
+@keyframes beat{
+50%{transform:scale(1.16)}
+}
+
+.subtitle{
+color:#eaa0b6;
+margin:8px 0 22px
+}
+
+#counter{
+font-size:18px;
+color:#ffc2d2;
+margin:22px 0
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:25px
+}
+
+.gallery img{
+width:min(240px,85vw);
+height:290px;
+object-fit:cover;
+border-radius:18px;
+border:2px solid #9e3151;
+box-shadow:0 0 25px #9e315155;
+transition:.3s
+}
+
+.gallery img:hover{
+transform:translateY(-5px) scale(1.02)
+}
+
+.photo-fallback{
+width:min(240px,85vw);
+height:290px;
+border:1px dashed #b94b70;
+border-radius:18px;
+display:grid;
+place-items:center;
+padding:15px;
+color:#eaa0b6;
+background:#29121e
+}
+
+.message{
+max-width:650px;
+margin:auto;
+background:#29121e;
+padding:25px;
+border-radius:20px;
+border:1px solid #a83a5e;
+line-height:2.5;
+font-size:17px;
+box-shadow:0 0 30px #b82c5022;
+min-height:180px;
+white-space:pre-wrap
+}
+
+#surprise{
+display:none;
+padding:25px;
+line-height:2.5;
+color:#ffc2d2;
+animation:appear 1.2s ease
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:none}
+}
+
+footer{
+padding:40px;
+color:#e9a6ba
+}
+
+.float{
+position:fixed;
+bottom:-35px;
+animation:rise 7s linear forwards;
+pointer-events:none;
+z-index:8
+}
+
+@keyframes rise{
+to{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0
+}
+}
+
+.star{
+position:fixed;
+color:#ffe1a6;
+pointer-events:none;
+animation:twinkle 3s infinite alternate;
+z-index:0
+}
+
+@keyframes twinkle{
+from{opacity:.2;transform:scale(.7)}
+to{opacity:1;transform:scale(1.3)}
+}
+
+.music-player{
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+max-width:350px;
+background:#28101df2;
+border:1px solid #b94b70;
+border-radius:50px;
+padding:9px 13px;
+display:flex;
+align-items:center;
+gap:12px;
+z-index:100;
+box-shadow:0 0 25px #ff477755
+}
+
+.music-disc{
+width:43px;
+height:43px;
+flex-shrink:0;
+background:radial-gradient(circle,#e65a82,#571329);
+border:3px solid #e6a0b6;
+border-radius:50%;
+display:grid;
+place-items:center
+}
+
+.music-disc.playing{animation:rotate 3s linear infinite}
+
+@keyframes rotate{
+to{transform:rotate(360deg)}
+}
+
+.music-info{
+flex:1;
+text-align:right;
+display:flex;
+flex-direction:column;
+font-size:13px
+}
+
+.music-info small{color:#d99aaf}
+
+.music-player button{
+padding:9px 13px;
+border-radius:50%
+}
+
+#fireworks{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:20;
+display:none
+}
+
+@media(max-width:500px){
+.message{font-size:15px}
+.section{padding:52px 14px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- شاشة الجواب والباسورد -->
+<section id="lock">
+
+<div class="intro">
+
+<h1>رسالة مخصوص لروان ❤️</h1>
+
+<p>في جواب مستنيكي يا أجمل حكاية...</p>
+
+<div class="envelope-wrap" id="envelope">
+
+<div class="envelope">
+
+<div class="letter">
+<strong>To: Rawan ❤️</strong>
+<small>افتحي قلبك.. في كلام من قلبي ليكي</small>
+</div>
+
+<div class="flap"></div>
+
+</div>
+</div>
+
+<div class="lock-form">
+
+<p>الجواب اتفتح.. فاضل الباسورد 🔐</p>
+
+<input
+id="password"
+type="password"
+placeholder="Our Secret"
+autocomplete="off"
+>
+
+<br>
+
+<button onclick="unlock()">افتحي قلبي ❤️</button>
+
+<p id="error"></p>
+
+</div>
+</div>
+</section>
+
+
+<!-- الموقع الرئيسي -->
+<main id="main">
+
+<section class="section">
+
+<div class="heart">❤️</div>
+
+<h1>Happy New Year</h1>
+<h1>My Rawan ✨</h1>
+
+<p class="subtitle">
+سنة جديدة.. وإنتِ أجمل حاجة في كل سنيني
+</p>
+
+<h2 style="color:#f8c2d2;font-size:45px">2027</h2>
+
+<div id="counter"></div>
+
+<p>يا رب كل سنينك تكون حلوة زي قلبك ❤️</p>
+
+</section>
+
+
+<!-- الصور -->
+<section class="section">
+
+<h1>Our Little World 📸</h1>
+
+<p class="subtitle">
+شوية ذكريات بحبها وبحب صاحبتها
+</p>
+
+<div class="gallery">
+
+<img
+src="./photo1.jpg"
+alt="Our memory 1"
+onerror="replaceBrokenImage(this,'photo1.jpg')"
+>
+
+<img
+src="./photo2.jpg"
+alt="Our memory 2"
+onerror="replaceBrokenImage(this,'photo2.jpg')"
+>
+
+<img
+src="./photo3.jpg"
+alt="Our memory 3"
+onerror="replaceBrokenImage(this,'photo3.jpg')"
+>
+
+</div>
+</section>
+
+
+<!-- رسالة الحب -->
+<section class="section">
+
+<h1>رسالة من قلبي ليكي 💌</h1>
+
+<p class="subtitle">اقريها براحتك يا روان...</p>
+
+<div class="message" id="loveMessage"></div>
+
+</section>
+
+
+<!-- المفاجأة -->
+<section class="section">
+
+<h1>One More Thing 🎁</h1>
+
+<p class="subtitle">لسه فيه حاجة صغيرة مستنياكي</p>
+
+<button onclick="showSurprise()">افتحي المفاجأة ❤️</button>
+
+<div id="surprise">
+
+<div class="heart">💗</div>
+
+<h2>بحبك يا روان</h2>
+
+<p>
+سنة جديدة بتبدأ، ونفسي أعيش كل تفاصيلها معاكي.
+<br>
+مش بوعدك إن كل الأيام هتكون سهلة، بس بوعدك إني هفضل أحاول أخلي أيامك أحلى.
+<br>
+إنتِ مش مجرد شخص في حياتي، إنتِ جزء من كل حاجة حلوة فيها.
+<br>
+كل سنة وإنتِ حبيبتي، وكل سنة وإحنا أقرب لبعض.
+<br>
+Forever Yours ❤️
+</p>
+
+</div>
+</section>
+
+<footer>
+Made with love, just for you ❤️
+<br>
+Ahmed &amp; Rawan
+</footer>
+
+
+<!-- مشغل الأغنية -->
+<div class="music-player">
+
+<div class="music-disc" id="disc">❤️</div>
+
+<div class="music-info">
+<strong>Our Song ❤️</strong>
+<small id="musicStatus">بتشتغل مع فتح الموقع...</small>
+</div>
+
+<button
+onclick="toggleMusic()"
+id="musicBtn"
+aria-label="تشغيل أو إيقاف الأغنية"
+>▶</button>
+
+</div>
+
+<audio id="song" loop preload="auto">
+<source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+</main>
+
+
+<script>
+
+// الباسورد
+const SECRET_PASSWORD = "2027";
+
+// رسالة الحب
+const message = `روان يا قلب بابا من جوا ❤️
+انهارده بدايه ل سنه جديده 
+هنبدأها مع بعض ب كل انشاء الله خير و سعاده مع بعض
+ و مش هتكون انشاء الله اخر سنه بينا 
+علشان في بينا عمر كبير أوي لسه هنعيشو و سنين كتير هنعيشها 
+و عدينا مع بعض كدا 3 راس سنه مع بعض 
+و كل راس سنه بتعدي علينا بنلاقي ان امنيتنا الوحيده من الدنيا هي اننا تكون نفضل مع بعض
+ و نفضل ف ضهر بعض و سند ل بعض
+ قضينا مع بعض سنه عدت ب حلو كتير
+ و وحش كتير بس كان الوحش بيعلمنا ان الحلو دايما هو اللي بيكمل
+ عيشنا و قضينا مع بعض حوارات 
+و غلطنا و اتعلمنا من غلطنا بس اوعدك
+ ان امنيتي الاخيره من الدنيا للسنادي و السنين الجايه
+ كلها تكوني معايا يا اغلي حاجه ف حياتي
+ كلها و بحبك.علي فكره و هفضل بحبك عمري كلو و السنين اللي جايه كلها❤️
+بحبك يا بنت قلب ابوكي ❤️`;
+
+
+// فتح الجواب تلقائي
+const envelope = document.getElementById('envelope');
+
+window.addEventListener('load', () => {
+setTimeout(() => envelope.classList.add('open'), 650);
+});
+
+
+// فتح الباسورد بزر Enter
+document.getElementById('password').addEventListener('keydown', e => {
+if (e.key === 'Enter') unlock();
+});
+
+
+// فتح الموقع
+let typingStarted = false;
+
+async function unlock() {
+
+const value = document.getElementById('password').value;
+
+if (value !== SECRET_PASSWORD) {
+
+document.getElementById('error').textContent =
+'الباسورد مش صح.. جربي تاني يا قمر ❤️';
+
+return;
+}
+
+document.getElementById('lock').style.display = 'none';
+
+document.getElementById('main').style.display = 'block';
+
+startTyping();
+
+startHearts();
+
+createStars();
+
+startFireworks(9000);
+
+
+// محاولة تشغيل الأغنية بعد ضغطة الباسورد
+const song = document.getElementById('song');
+
+try {
+
+await song.play();
+
+} catch (err) {
+
+document.getElementById('musicStatus').textContent =
+'اضغطي ▶ لتشغيل الأغنية';
+
+}
+
+}
+
+
+// كتابة الرسالة حرف حرف
+function startTyping() {
+
+if (typingStarted) return;
+
+typingStarted = true;
+
+let i = 0;
+
+const box = document.getElementById('loveMessage');
+
+function type() {
+
+if (i < message.length) {
+
+box.textContent += message.charAt(i++);
+
+setTimeout(type, 38);
+
+}
+
+}
+
+type();
+
+}
+
+
+// المفاجأة والألعاب النارية
+function showSurprise() {
+
+document.getElementById('surprise').style.display = 'block';
+
+startFireworks(5000);
+
+for (let i=0;i<24;i++) {
+setTimeout(createHeart, i*90);
+}
+
+}
+
+
+// القلوب المتحركة
+function createHeart() {
+
+const heart = document.createElement('div');
+
+heart.className = 'float';
+
+heart.textContent =
+['❤️','💗','💕','✨','💖'][Math.floor(Math.random()*5)];
+
+heart.style.left = Math.random()*100 + 'vw';
+
+heart.style.fontSize = (15+Math.random()*25) + 'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+}
+
+let heartTimer;
+
+function startHearts() {
+
+if (!heartTimer) {
+heartTimer = setInterval(createHeart,850);
+}
+
+}
+
+
+// النجوم
+function createStars() {
+
+for(let i=0;i<35;i++) {
+
+const star = document.createElement('div');
+
+star.className = 'star';
+
+star.textContent = '✦';
+
+star.style.left = Math.random()*100+'vw';
+
+star.style.top = Math.random()*100+'vh';
+
+star.style.animationDelay = Math.random()*3+'s';
+
+document.body.appendChild(star);
+
+}
+
+}
+
+
+// الموسيقى
+const song = document.getElementById('song');
+
+const disc = document.getElementById('disc');
+
+const musicBtn = document.getElementById('musicBtn');
+
+function toggleMusic() {
+
+if(song.paused) {
+
+song.play().catch(()=> {
+
+document.getElementById('musicStatus').textContent =
+'راجعي وجود ملف song.mp3';
+
+});
+
+} else {
+
+song.pause();
+
+}
+
+}
+
+song.addEventListener('play',()=> {
+
+disc.classList.add('playing');
+
+musicBtn.textContent='Ⅱ';
+
+document.getElementById('musicStatus').textContent='Now playing ❤️';
+
+});
+
+song.addEventListener('pause',()=> {
+
+disc.classList.remove('playing');
+
+musicBtn.textContent='▶';
+
+document.getElementById('musicStatus').textContent='Paused';
+
+});
+
+song.addEventListener('error',()=> {
+
+document.getElementById('musicStatus').textContent='ارفعي song.mp3 في GitHub';
+
+});
+
+
+// لو الصورة مش موجودة
+function replaceBrokenImage(img, filename) {
+
+const box = document.createElement('div');
+
+box.className = 'photo-fallback';
+
+box.textContent = 'الصورة مش موجودة: ' + filename;
+
+img.replaceWith(box);
+
+}
+
+
+// عداد رأس السنة
+function updateCounter() {
+
+const target = new Date('2027-01-01T00:00:00+02:00');
+
+const diff = target - new Date();
+
+const el = document.getElementById('counter');
+
+if (diff <= 0) {
+
+el.textContent = '🎉 Happy New Year 2027 🎉';
+
+return;
+
+}
+
+const days = Math.floor(diff/86400000);
+
+const hours = Math.floor(diff/3600000)%24;
+
+const minutes = Math.floor(diff/60000)%60;
+
+const seconds = Math.floor(diff/1000)%60;
+
+el.textContent =
+`${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية`;
+
+setTimeout(updateCounter,1000);
+
+}
+
+updateCounter();
+
+
+// الألعاب النارية والصواريخ
+const canvas = document.getElementById('fireworks');
+
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+let rockets = [];
+
+let fireworkFrame = null;
+
+let fireworksUntil = 0;
+
+
+function resizeCanvas() {
+
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+canvas.width = innerWidth*dpr;
+
+canvas.height = innerHeight*dpr;
+
+canvas.style.width = innerWidth+'px';
+
+canvas.style.height = innerHeight+'px';
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+resizeCanvas();
+
+
+function launchRocket() {
+
+rockets.push({
+
+x:Math.random()*innerWidth,
+
+y:innerHeight+8,
+
+tx:innerWidth*(.15+Math.random()*.7),
+
+ty:innerHeight*(.12+Math.random()*.48),
+
+speed:5+Math.random()*2,
+
+color:['#ff5c8a','#ffd166','#a78bfa','#70e1d1'][
+Math.floor(Math.random()*4)
+]
+
+});
+
+}
+
+
+function burst(x,y,color) {
+
+const count=55+Math.floor(Math.random()*35);
+
+for(let i=0;i<count;i++) {
+
+const a=Math.random()*Math.PI*2;
+
+const speed=1+Math.random()*4;
+
+particles.push({
+
+x,y,
+
+vx:Math.cos(a)*speed,
+
+vy:Math.sin(a)*speed,
+
+life:45+Math.random()*25,
+
+max:70,
+
+color,
+
+size:1+Math.random()*2
+
+});
+
+}
+
+}
+
+
+function fireworksLoop() {
+
+ctx.clearRect(0,0,innerWidth,innerHeight);
+
+if(Date.now()<fireworksUntil && Math.random()<.055) {
+launchRocket();
+}
+
+rockets.forEach((r,i)=> {
+
+r.y-=r.speed*2.3;
+
+ctx.fillStyle=r.color;
+
+ctx.beginPath();
+
+ctx.arc(r.x,r.y,2.5,0,Math.PI*2);
+
+ctx.fill();
+
+if(r.y<=r.ty) {
+
+burst(r.x,r.y,r.color);
+
+rockets.splice(i,1);
+
+}
+
+});
+
+
+particles.forEach((p,i)=> {
+
+p.x+=p.vx;
+
+p.y+=p.vy;
+
+p.vy+=.035;
+
+p.vx*=.985;
+
+p.vy*=.985;
+
+p.life--;
+
+ctx.globalAlpha=Math.max(0,p.life/p.max);
+
+ctx.fillStyle=p.color;
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+ctx.fill();
+
+if(p.life<=0) {
+particles.splice(i,1);
+}
+
+});
+
+ctx.globalAlpha=1;
+
+
+if(Date.now()<fireworksUntil || particles.length || rockets.length) {
+
+fireworkFrame=requestAnimationFrame(fireworksLoop);
+
+} else {
+
+ctx.clearRect(0,0,innerWidth,innerHeight);
+
+canvas.style.display='none';
+
+fireworkFrame=null;
+
+}
+
+}
+
+
+function startFireworks(duration) {
+
+fireworksUntil=Date.now()+duration;
+
+canvas.style.display='block';
+
+if(!fireworkFrame) {
+fireworksLoop();
+}
+
+}
+
+</script>
+
+</body>
+</html>
